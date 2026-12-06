@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a8a3f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SST Quiz">
+<title>SST Quiz · Professor</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--y:#ffc20e;--y2:#fff4cc;--k:#16181d;--g:#1f9d55;--g2:#e3f6ea;--r:#e03a3a;--bg:#eef0f3;--muted:#5d6470;--line:#dfe3e8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--k);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overscroll-behavior:none}
+.stripe{height:6px;flex:none;background:repeating-linear-gradient(-45deg,var(--y) 0 12px,var(--k) 12px 24px)}
+header{flex:none;background:radial-gradient(120% 160% at 90% 20%,#2fb35a 0%,#1a8a3f 45%,#0f6a2d 100%);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 12px;display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:11px;flex:none;background:url(icons/icon-192.png) center/cover}
+.ttl{flex:1;min-width:0}.ttl b{display:block;font-size:16.5px}.ttl small{color:#dff5e6;font-size:12px}
+.hbtn{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:8px 11px;font:700 13px system-ui;cursor:pointer}
+main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(84px + env(safe-area-inset-bottom,0px))}
+main.full{padding:0 0 calc(70px + env(safe-area-inset-bottom,0px));overflow:hidden;display:flex;flex-direction:column}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 18px rgba(22,24,29,.05)}
+h2{margin:2px 0 10px;font-size:18px}
+.muted{color:var(--muted);font-size:13.5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:13px;padding:14px;font:800 15px system-ui;cursor:pointer;text-decoration:none;margin-top:10px}
+.btn.y{background:var(--y);color:var(--k)}.btn.g{background:var(--g);color:#fff}.btn.k{background:var(--k);color:#fff}.btn.l{background:var(--bg);color:var(--k)}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--line);border-radius:13px}
+input:focus{outline:none;border-color:var(--k);box-shadow:0 0 0 4px var(--y2)}
+.err{color:var(--r);font-weight:700;font-size:13.5px;margin-top:8px}.err:empty{display:none}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:10}
+nav button{border:0;background:none;font:700 11px system-ui;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:12px;cursor:pointer}
+nav button i{font-style:normal;font-size:21px;line-height:1}
+nav button.on{color:var(--k);background:var(--y2)}
+.frame{flex:1;border:0;width:100%;background:#fff}
+.bar{display:flex;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);flex:none}
+.bar a,.bar button{flex:1;text-align:center;border:0;border-radius:11px;padding:10px;font:800 13px system-ui;text-decoration:none;cursor:pointer}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kp div{background:#fff;border-radius:14px;padding:12px 14px}.kp b{display:block;font-size:24px}.kp span{font-size:12.5px;color:var(--muted)}
+.st{display:inline-block;font-weight:800;font-size:12px;border-radius:99px;padding:4px 10px}.st.fim{background:#fde7e7;color:#a12626}.st.on{background:var(--g2);color:#0f5b2b}
+.pb{height:8px;background:#eef0f3;border-radius:99px;overflow:hidden;margin-top:8px}.pb i{display:block;height:100%;background:var(--g);border-radius:99px}
+.al{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;font-weight:600;font-size:13.5px;margin-top:6px}
+.al i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}
+.al span{flex:1}.al em{font-style:normal;font-size:10.5px;font-weight:800;text-transform:uppercase}
+.al.ok{background:var(--g2);color:#0f5b2b}.al.ok i{background:var(--g);color:#fff}
+.al.ag{background:var(--y2);color:#6b5200}.al.ag i{background:var(--y);color:var(--k)}
+.link{background:var(--bg);border-radius:11px;padding:10px 12px;font:600 13px ui-monospace,monospace;word-break:break-all}
+#qr{display:grid;place-items:center;margin:12px 0 4px}#qr img,#qr canvas{width:200px;height:200px;image-rendering:pixelated}
+.tip{background:var(--y2);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--k);color:#fff;padding:10px 16px;border-radius:99px;font-weight:700;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header>
+  <div class="logo"></div>
+  <div class="ttl"><b>SST Quiz · Professor</b><small>CETI Anísio Brito · Prof. Gilvane</small></div>
+  <button class="hbtn" id="b-inst" hidden>Instalar</button>
+  <button class="hbtn" id="b-sair" hidden title="Trocar chave">⚙︎</button>
+</header>
+<main id="main"></main>
+<nav id="nav" hidden>
+  <button data-t="painel" class="on"><i>📊</i>Resultados</button>
+  <button data-t="turma"><i>👥</i>Turma</button>
+  <button data-t="compartilhar"><i>🔗</i>Link</button>
+  <button data-t="gabarito"><i>📄</i>Gabarito</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script src="qrcode.js"></script>
+<script>
+const API="https://lostdeer-n8n.cloudfy.live/webhook/";
+const ALUNO=API+"quiz-epi";
+const PDF=new URL("gabarito-comentado.pdf",location.href).href;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let CH=ls.get("sst-chave"),aba="painel";
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1800)}
+
+function telaChave(msg){
+  $("nav").hidden=true;$("b-sair").hidden=true;const m=$("main");m.className="";
+  m.innerHTML=`<div class="card" style="margin-top:8px"><h2>🔒 Acesso do professor</h2>
+  <p class="muted">Digite a chave de acesso aos resultados. Ela fica guardada só neste celular.</p>
+  <input id="k" type="password" autocomplete="off" placeholder="Chave de acesso"><div class="err" id="ke">${msg||""}</div>
+  <button class="btn y" id="kb">Entrar</button></div>
+  <div class="tip">A chave é a mesma do seu link de resultados (o texto depois de <b>chave=</b>).</div>`;
+  $("kb").onclick=async()=>{const v=$("k").value.trim();if(!v){$("ke").textContent="Digite a chave.";return}
+    $("kb").textContent="Verificando…";
+    try{const r=await fetch(API+"quiz-epi-resultados?chave="+encodeURIComponent(v),{cache:"no-store"});
+      if(r.status===200){CH=v;ls.set("sst-chave",v);iniciar()}else{$("ke").textContent="Chave incorreta.";$("kb").textContent="Entrar"}}
+    catch(e){$("ke").textContent="Sem conexão. Tente de novo.";$("kb").textContent="Entrar"}};
+  $("k").onkeydown=e=>{if(e.key==="Enter")$("kb").click()};
+}
+function iniciar(){$("nav").hidden=false;$("b-sair").hidden=false;abrir(ls.get("sst-aba")||"painel")}
+$("b-sair").onclick=()=>{if(confirm("Sair e trocar a chave de acesso?")){ls.del("sst-chave");CH=null;telaChave()}};
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b)abrir(b.dataset.t)};
+
+function abrir(t){
+  aba=t;ls.set("sst-aba",t);
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  const m=$("main");m.className="";m.scrollTop=0;
+  if(t==="painel"){
+    m.className="full";const u=API+"quiz-epi-resultados?chave="+encodeURIComponent(CH);
+    m.innerHTML=`<div class="bar"><a class="btn g" style="margin:0" href="${API}quiz-epi-planilha?chave=${encodeURIComponent(CH)}" target="_blank" rel="noopener">⬇ Planilha Excel</a><button class="btn l" style="margin:0" id="rf">↻ Atualizar</button></div><iframe class="frame" id="fr" src="${u}" title="Resultados"></iframe>`;
+    $("rf").onclick=()=>{$("fr").src=u+"&t="+Date.now()};
+  }
+  if(t==="turma"){m.innerHTML=`<div class="card"><p class="muted">Carregando a turma…</p></div>`;turma()}
+  if(t==="compartilhar"){
+    const msg="📋 Avaliação de Segurança do Trabalho – CETI Anísio Brito\nAcesse: "+ALUNO;
+    m.innerHTML=`<div class="card"><h2>🔗 Link dos alunos</h2><div class="link">${ALUNO}</div>
+    <div class="row"><button class="btn y" id="cp">Copiar</button><a class="btn g" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a></div>
+    <button class="btn l" id="sh">Compartilhar…</button></div>
+    <div class="card"><h2>📱 QR Code</h2><p class="muted">Projete na sala para os alunos apontarem a câmera.</p><div id="qr"></div></div>`;
+    try{const q=qrcode(0,"M");q.addData(ALUNO);q.make();$("qr").innerHTML=q.createImgTag(6,8)}catch(e){$("qr").innerHTML='<p class="muted">QR indisponível sem internet.</p>'}
+    $("cp").onclick=()=>{navigator.clipboard?.writeText(ALUNO).then(()=>toast("Link copiado")).catch(()=>toast("Não foi possível copiar"))};
+    $("sh").onclick=()=>{if(navigator.share)navigator.share({title:"SST Quiz",text:msg,url:ALUNO}).catch(()=>{});else $("cp").click()};
+  }
+  if(t==="gabarito"){
+    const msg="📄 Gabarito comentado – Avaliação de Segurança do Trabalho (CETI Anísio Brito): "+PDF;
+    m.innerHTML=`<div class="card"><h2>📄 Gabarito comentado</h2><p class="muted">As 25 perguntas, a resposta correta, um comentário explicativo e o percentual de acerto da turma. Não mostra nomes nem notas.</p>
+    <a class="btn y" href="gabarito-comentado.pdf" target="_blank" rel="noopener">Abrir PDF</a>
+    <div class="row"><a class="btn g" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar no WhatsApp</a><button class="btn l" id="sp">Compartilhar…</button></div></div>`;
+    $("sp").onclick=async()=>{try{const b=await (await fetch("gabarito-comentado.pdf")).blob();const f=new File([b],"gabarito-comentado-sst.pdf",{type:"application/pdf"});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"Gabarito comentado"});else if(navigator.share)await navigator.share({title:"Gabarito comentado",url:PDF});else{await navigator.clipboard.writeText(PDF);toast("Link do PDF copiado")}}catch(e){}};
+  }
+}
+async function turma(){
+  try{
+    const d=await (await fetch(API+"quiz-epi-alunos",{cache:"no-store"})).json();
+    const al=d.alunos||[],f=al.filter(a=>a.feito).length,fim=d.prazo&&Date.now()>=Date.parse(d.prazo);
+    const prazo=d.prazo?new Date(d.prazo).toLocaleString("pt-BR",{timeZone:"America/Fortaleza",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+    if(aba!=="turma")return;
+    $("main").innerHTML=`<div class="kp"><div><b>${f}/${al.length}</b><span>responderam</span></div><div><b>${al.length-f}</b><span>faltam</span></div></div>
+    <div class="card"><span class="st ${fim?"fim":"on"}">${fim?"🔒 Avaliação encerrada":"🟢 Recebendo respostas"}</span>
+    <p class="muted" style="margin:8px 0 0">${fim?"Encerrada em ":"Prazo: "}${prazo}</p><div class="pb"><i style="width:${al.length?f/al.length*100:0}%"></i></div></div>
+    <div class="card"><h2>Situação da turma</h2>${al.map(a=>`<div class="al ${a.feito?"ok":"ag"}"><i>${a.feito?"✓":"⏳"}</i><span>${esc(a.nome)}</span><em>${a.feito?"respondeu":"aguardando"}</em></div>`).join("")}</div>`;
+  }catch(e){if(aba==="turma")$("main").innerHTML=`<div class="card"><p class="err">Sem conexão com o servidor.</p><button class="btn y" onclick="abrir('turma')">Tentar de novo</button></div>`}
+}
+setInterval(()=>{if(aba==="turma"&&CH&&document.visibilityState==="visible")turma()},30000);
+
+let deferred=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("b-inst").hidden=false});
+$("b-inst").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("b-inst").hidden=true};
+addEventListener("appinstalled",()=>{$("b-inst").hidden=true;toast("App instalado!")});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+CH?iniciar():telaChave();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/quiz2/resultados", "destination": "/api/quiz2/resultados" },
+    { "source": "/quiz2/planilha", "destination": "/api/quiz2/planilha" }
+  ],
+  "headers": [
+    { "source": "/quiz2/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] },
+    { "source": "/quiz2", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+  ]
+}

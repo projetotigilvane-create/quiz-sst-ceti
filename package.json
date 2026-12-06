@@ -1,0 +1,10 @@
+{
+  "name": "sst-quiz-app",
+  "private": true,
+  "type": "module",
+  "description": "Quizzes de Segurança do Trabalho - CETI Anísio Brito (Prof. Gilvane)",
+  "dependencies": {
+    "@vercel/blob": "2.9.0",
+    "exceljs": "4.4.0"
+  }
+}
